@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help Desk Escolar</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+</head>
+<body>
+
+  <!-- ==================== LOGIN ==================== -->
+  <main id="login-view" class="login-page" hidden>
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="logo-placeholder">
+        <img src ="jaolopes.webp" alt="jao lopes">
+        
+          <path d="M6 20 24 8l18 12"/>
+          <path d="M10 20v18M20 20v18M28 20v18M38 20v18"/>
+          <path d="M6 40h36"/>
+        </svg>
+      </div>
+      <h1 id="login-title">Help Desk Escolar</h1>
+      <p class="login-subtitle">Acesse com seu perfil institucional.</p>
+
+      <form id="login-form" novalidate>
+        <fieldset class="field">
+          <legend class="field-label">Perfil de acesso</legend>
+          <div class="segmented" role="radiogroup">
+            <label>
+              <input type="radio" name="perfil" value="professor" checked>
+              <span>Aluno</span>
+            </label>
+            <label>
+              <input type="radio" name="perfil" value="gestao">
+              <span>Professor</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="login-nome">Nome completo</label>
+          <input id="login-nome" name="nome" type="text" autocomplete="name" maxlength="100" aria-describedby="login-nome-erro" required>
+          <p class="field-error" id="login-nome-erro" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="login-email">E-mail institucional</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" maxlength="120" placeholder="nome@escola.edu.br" aria-describedby="login-email-erro" required>
+          <p class="field-error" id="login-email-erro" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="login-senha">Senha</label>
+          <div class="password-wrap">
+            <input id="login-senha" name="senha" type="password" autocomplete="current-password" maxlength="64" aria-describedby="login-senha-erro" required>
+            <button type="button" id="toggle-senha" class="btn-text" aria-pressed="false" aria-controls="login-senha">Mostrar</button>
+          </div>
+          <p class="field-error" id="login-senha-erro" aria-live="polite"></p>
+        </div>
+
+        <button type="button" id="open-forgot" class="link-button">Esqueceu a senha?</button>
+
+        <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+        <p class="demo-note">Ambiente de demonstração: informe um e-mail válido e uma senha com pelo menos 6 caracteres.</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ==================== APLICAÇÃO (rotas internas) ==================== -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="topbar-inner d-flex justify-content-between align-items-center">
+        <div class="brand ">
+         
+          <img 
+          src ="jaolopes.webp";
+          alt="jao lopes"
+          id="logo-index";>
+      
+        </div>
+        <div class="user-box">
+          <div class="user-info">
+            <span id="user-name" class="user-name"></span>
+            <span id="user-role" class="user-role"></span>
+          </div>
+          <button type="button" id="logout-btn" class="btn btn-light">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Navegação principal">
+      <div class="tabs-inner">
+        <button type="button" class="tab" data-view="novo">Abrir Chamado</button>
+        <button type="button" class="tab" data-view="lista">Ver Chamados</button>
+      </div>
+    </nav>
+
+    <main class="container">
+
+      <!-- Tela: Abrir Novo Chamado / Edição -->
+      <section id="view-novo" aria-labelledby="novo-title" hidden>
+        <h1 id="novo-title" class="page-title">Abrir Novo Chamado</h1>
+        <p class="page-intro">Descreva o problema encontrado na escola. A equipe responsável vai analisar e atualizar o status.</p>
+
+        <div id="edit-banner" class="edit-banner" role="status" hidden></div>
+
+        <form id="ticket-form" class="panel" novalidate>
+          <div class="field">
+            <label class="field-label" for="t-solicitante">Nome do solicitante / local</label>
+            <input id="t-solicitante" type="text" maxlength="120" placeholder="Ex: Prof. Silva - Sala 12, Laboratório 2, Secretaria" aria-describedby="t-solicitante-erro" required>
+            <p class="field-error" id="t-solicitante-erro" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="t-prioridade">Prioridade</label>
+            <select id="t-prioridade" aria-describedby="t-prioridade-erro" required>
+              <option value="" selected disabled>Selecione...</option>
+              <option value="Baixa">Baixa</option>
+              <option value="Média">Média</option>
+              <option value="Alta">Alta</option>
+            </select>
+            <p class="field-error" id="t-prioridade-erro" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="t-descricao">Descrição do problema</label>
+            <textarea id="t-descricao" rows="6" maxlength="2000" placeholder="Explique com detalhes o que está acontecendo: o que parou de funcionar, desde quando e quem é afetado." aria-describedby="t-descricao-erro" required></textarea>
+            <p class="field-error" id="t-descricao-erro" aria-live="polite"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="ticket-submit" class="btn btn-primary">Registrar Chamado</button>
+            <button type="button" id="ticket-cancel" class="btn btn-ghost" hidden>Cancelar Edição</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Tela: Ver Chamados -->
+      <section id="view-lista" aria-labelledby="lista-title" hidden>
+        <h1 id="lista-title" class="page-title">Chamados Registrados</h1>
+        <p class="page-intro">Acompanhe, filtre e atualize os status dos chamados abertos pela escola.</p>
+
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Filtrar por status" id="status-filters">
+            <button type="button" class="chip" data-filter="Todos" aria-pressed="true">Todos</button>
+            <button type="button" class="chip" data-filter="Aberto" aria-pressed="false">Abertos</button>
+            <button type="button" class="chip" data-filter="Em Andamento" aria-pressed="false">Em Andamento</button>
+            <button type="button" class="chip" data-filter="Resolvido" aria-pressed="false">Resolvido</button>
+          </div>
+          <div class="sort-group">
+            <label for="sort-select">Ordenar por</label>
+            <select id="sort-select">
+              <option value="recentes" selected>Mais recentes primeiro</option>
+              <option value="antigos">Mais antigos primeiro</option>
+              <option value="prioridade">Prioridade (Alta → Média → Baixa)</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+        <div id="ticket-list" class="ticket-list"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: RECUPERAR SENHA ==================== -->
+  <dialog id="forgot-dialog" class="dialog" aria-labelledby="forgot-title">
+    <form id="forgot-form" novalidate>
+      <h2 id="forgot-title">Recuperar senha</h2>
+      <p class="dialog-text">Informe seu e-mail institucional. Enviaremos as instruções para redefinir a senha.</p>
+      <div class="field">
+        <label class="field-label" for="forgot-email">E-mail institucional</label>
+        <input id="forgot-email" type="email" maxlength="120" placeholder="nome@escola.edu.br" aria-describedby="forgot-email-erro" required>
+        <p class="field-error" id="forgot-email-erro" aria-live="polite"></p>
+      </div>
+      <div id="forgot-feedback" class="inline-feedback" role="status" hidden></div>
+      <div class="form-actions">
+        <button type="submit" id="forgot-submit" class="btn btn-primary">Enviar instruções</button>
+        <button type="button" id="forgot-close" class="btn btn-ghost">Fechar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Região de notificações (toasts) -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>Este sistema precisa de JavaScript ativado para funcionar.</noscript>
+
+  <!-- Scripts clássicos (sem type="module") para funcionar abrindo o index.html direto do disco -->
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
