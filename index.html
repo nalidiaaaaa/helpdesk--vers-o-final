@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Help Desk Escolar</title>
+  <meta name="description" content="Sistema escolar para registrar e acompanhar chamados de suporte.">
   <link rel="stylesheet" href="style.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
 </head>
 <body>
 
@@ -13,12 +13,7 @@
   <main id="login-view" class="login-page" hidden>
     <section class="login-card" aria-labelledby="login-title">
       <div class="logo-placeholder">
-        <img src ="jaolopes.webp" alt="jao lopes">
-        
-          <path d="M6 20 24 8l18 12"/>
-          <path d="M10 20v18M20 20v18M28 20v18M38 20v18"/>
-          <path d="M6 40h36"/>
-        </svg>
+        <img src="jaolopes.webp" alt="Logotipo da E.E. João Lopes">
       </div>
       <h1 id="login-title">Help Desk Escolar</h1>
       <p class="login-subtitle">Acesse com seu perfil institucional.</p>
@@ -29,11 +24,11 @@
           <div class="segmented" role="radiogroup">
             <label>
               <input type="radio" name="perfil" value="professor" checked>
-              <span>Aluno</span>
+              <span>Professor</span>
             </label>
             <label>
               <input type="radio" name="perfil" value="gestao">
-              <span>Professor</span>
+              <span>Gestão Escolar</span>
             </label>
           </div>
         </fieldset>
@@ -70,13 +65,10 @@
   <!-- ==================== APLICAÇÃO (rotas internas) ==================== -->
   <div id="app-view" hidden>
     <header class="topbar">
-      <div class="topbar-inner d-flex justify-content-between align-items-center">
+      <div class="topbar-inner">
         <div class="brand ">
          
-          <img 
-          src ="jaolopes.webp";
-          alt="jao lopes"
-          id="logo-index";>
+          <img src="jaolopes.webp" alt="Logotipo da E.E. João Lopes" id="logo-index">
       
         </div>
         <div class="user-box">
@@ -141,12 +133,23 @@
         <h1 id="lista-title" class="page-title">Chamados Registrados</h1>
         <p class="page-intro">Acompanhe, filtre e atualize os status dos chamados abertos pela escola.</p>
 
+        <section class="status-summary" aria-label="Resumo dos chamados por status">
+          <article class="status-card"><span>Total</span><strong id="count-total">0</strong></article>
+          <article class="status-card"><span>Abertos</span><strong id="count-aberto">0</strong></article>
+          <article class="status-card"><span>Em andamento</span><strong id="count-andamento">0</strong></article>
+          <article class="status-card"><span>Resolvidos</span><strong id="count-resolvido">0</strong></article>
+        </section>
+
         <div class="toolbar">
           <div class="filter-group" role="group" aria-label="Filtrar por status" id="status-filters">
             <button type="button" class="chip" data-filter="Todos" aria-pressed="true">Todos</button>
             <button type="button" class="chip" data-filter="Aberto" aria-pressed="false">Abertos</button>
             <button type="button" class="chip" data-filter="Em Andamento" aria-pressed="false">Em Andamento</button>
             <button type="button" class="chip" data-filter="Resolvido" aria-pressed="false">Resolvido</button>
+          </div>
+          <div class="sort-group">
+            <label for="ticket-search">Buscar por solicitante ou descrição</label>
+            <input id="ticket-search" type="search" maxlength="120" placeholder="Digite uma palavra...">
           </div>
           <div class="sort-group">
             <label for="sort-select">Ordenar por</label>

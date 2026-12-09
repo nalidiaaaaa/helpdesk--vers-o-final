@@ -151,6 +151,26 @@
     return getTickets().find(function (t) { return t.id === id; }) || null;
   }
 
+  /** Conta chamados por situação para o painel de acompanhamento. */
+  function countTicketsByStatus() {
+    const counts = { total: 0, 'Aberto': 0, 'Em Andamento': 0, 'Resolvido': 0 };
+    getTickets().forEach(function (ticket) {
+      counts.total += 1;
+      if (Object.prototype.hasOwnProperty.call(counts, ticket.status)) counts[ticket.status] += 1;
+    });
+    return counts;
+  }
+
+  /** Busca por texto no solicitante e na descrição, sem diferenciar maiúsculas. */
+  function searchTickets(term) {
+    const query = String(term || '').trim().toLocaleLowerCase('pt-BR');
+    if (!query) return getTickets();
+    return getTickets().filter(function (ticket) {
+      return unsanitizeInput(ticket.solicitante).toLocaleLowerCase('pt-BR').includes(query) ||
+        unsanitizeInput(ticket.descricao).toLocaleLowerCase('pt-BR').includes(query);
+    });
+  }
+
   /**
    * Valida, sanitiza e adiciona um novo chamado.
    * ID, data de criação e status inicial ("Aberto") são gerados aqui.
@@ -262,6 +282,8 @@
     unsanitizeInput: unsanitizeInput,
     getTickets: getTickets,
     getTicketById: getTicketById,
+    countTicketsByStatus: countTicketsByStatus,
+    searchTickets: searchTickets,
     saveTicket: saveTicket,
     updateTicket: updateTicket,
     saveSession: saveSession,

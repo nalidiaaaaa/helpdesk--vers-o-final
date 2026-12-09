@@ -29,6 +29,7 @@
     session: null,
     filtro: 'Todos',
     ordem: 'recentes',
+    busca: '',
     editingId: null
   };
 
@@ -131,6 +132,8 @@
     state.session = null;
     state.filtro = 'Todos';
     state.ordem = 'recentes';
+    state.busca = '';
+    $('#ticket-search').value = '';
     resetTicketForm();
     $('#login-form').reset();
     $('#login-senha').type = 'password';
@@ -346,8 +349,14 @@
 
     const all = S.getTickets();
     updateFilterButtons(all);
+    const counts = S.countTicketsByStatus();
+    $('#count-total').textContent = counts.total;
+    $('#count-aberto').textContent = counts['Aberto'];
+    $('#count-andamento').textContent = counts['Em Andamento'];
+    $('#count-resolvido').textContent = counts['Resolvido'];
 
-    const items = sortTickets(all.filter(function (t) {
+    const encontrados = S.searchTickets(state.busca);
+    const items = sortTickets(encontrados.filter(function (t) {
       return state.filtro === 'Todos' || t.status === state.filtro;
     }));
 
@@ -356,7 +365,7 @@
     if (!items.length) {
       const empty = el('div', 'empty-state');
       empty.appendChild(el('h2', null, 'Nenhum chamado encontrado'));
-      empty.appendChild(el('p', null, all.length ? 'Nenhum chamado corresponde ao filtro selecionado.' : 'Ainda não há chamados registrados.'));
+      empty.appendChild(el('p', null, all.length ? 'Nenhum chamado corresponde à busca ou ao filtro selecionado.' : 'Ainda não há chamados registrados.'));
       const btn = el('button', 'btn btn-primary', 'Abrir novo chamado');
       btn.type = 'button';
       btn.addEventListener('click', function () { showView('novo'); });
@@ -482,6 +491,10 @@
     });
     $('#sort-select').addEventListener('change', function (e) {
       state.ordem = e.target.value;
+      renderTickets();
+    });
+    $('#ticket-search').addEventListener('input', function (e) {
+      state.busca = e.target.value;
       renderTickets();
     });
 
