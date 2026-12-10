@@ -1,0 +1,111 @@
+Casos de uso — Help Desk Escolar
+Projeto: Help Desk Escolar — E.E. João Lopes
+Versão: etapa de melhorias de contador por status e busca por texto.
+Observação: nesta versão, o acesso por perfil é demonstrativo e os chamados ficam armazenados no navegador por meio do storage.js. A autenticação e as permissões ainda não devem ser consideradas segurança real.
+
+1. Casos de uso do aplicativo
+UC01 — Acessar o sistema (modo demonstrativo)
+- Ator principal: Professor ou Gestão Escolar.
+- Objetivo: entrar na interface do Help Desk Escolar.
+- Pré-condições: o aplicativo foi aberto no navegador.
+- Fluxo principal:
+  1. O usuário abre a página inicial.
+  2. Seleciona o perfil Professor ou Gestão Escolar.
+  3. Informa nome, e-mail válido e senha com pelo menos seis caracteres.
+  4. Clica em Entrar.
+  5. O sistema valida os campos e apresenta a tela principal.
+- Fluxos alternativos:
+  - Se algum campo obrigatório estiver vazio ou inválido, o sistema apresenta uma mensagem e não permite a entrada.
+- Pós-condições: a sessão demonstrativa fica registrada durante a sessão do navegador.
+UC02 — Registrar um chamado
+- Ator principal: Professor ou Gestão Escolar.
+- Objetivo: registrar um problema que precisa de atendimento.
+- Pré-condições: o usuário entrou no aplicativo.
+- Fluxo principal:
+  1. O usuário abre a opção Abrir Chamado.
+  2. Informa o nome do solicitante ou o local.
+  3. Seleciona a prioridade (Baixa, Média ou Alta).
+  4. Descreve o problema com pelo menos dez caracteres.
+  5. Clica em Registrar Chamado.
+  6. O app.js envia os dados para a função saveTicket() do storage.js.
+  7. O sistema valida os dados, gera um identificador e salva o chamado no armazenamento local do navegador.
+  8. O sistema informa que o chamado foi registrado.
+- Fluxos alternativos:
+  - Se o solicitante estiver vazio, a prioridade não tiver sido selecionada ou a descrição for inválida, o sistema informa o problema e não salva o chamado.
+- Pós-condições: o chamado aparece na listagem daquele navegador.
+UC03 — Consultar, filtrar e ordenar chamados
+- Ator principal: Professor ou Gestão Escolar.
+- Objetivo: localizar e acompanhar chamados registrados.
+- Pré-condições: o usuário entrou no aplicativo.
+- Fluxo principal:
+  1. O usuário abre a opção Ver Chamados.
+  2. O sistema apresenta os chamados registrados.
+  3. O usuário pode selecionar Todos, Abertos, Em Andamento ou Resolvido.
+  4. O usuário pode escolher a ordenação por mais recentes, mais antigos ou prioridade.
+  5. O sistema atualiza a lista conforme os critérios selecionados.
+- Fluxo alternativo: se não houver chamados que correspondam ao filtro, a lista informa que nenhum chamado foi encontrado.
+- Pós-condições: a listagem é apresentada conforme os filtros e a ordenação escolhidos; os dados não são alterados por essa consulta.
+UC04 — Alterar o status de um chamado
+- Ator principal: Gestão Escolar (permissão demonstrativa nesta versão).
+- Objetivo: atualizar o andamento de um chamado.
+- Pré-condições: o usuário entrou com o perfil Gestão Escolar e existe pelo menos um chamado.
+- Fluxo principal:
+  1. A Gestão abre Ver Chamados.
+  2. Localiza o chamado desejado.
+  3. Seleciona o novo status: Aberto, Em Andamento ou Resolvido.
+  4. O sistema chama updateTicket() no storage.js.
+  5. O storage.js valida e salva a alteração.
+  6. A listagem e os indicadores são atualizados.
+- Fluxo alternativo: se o usuário estiver no perfil Professor, o sistema bloqueia a alteração pela interface e apresenta uma mensagem.
+- Pós-condições: o status atualizado fica salvo no armazenamento local do navegador.
+2. Casos de uso das melhorias escolhidas
+UC05 — Visualizar contador de chamados por status
+- Melhoria: contador por status (nível básico).
+- Ator principal: Professor ou Gestão Escolar.
+- Objetivo: visualizar rapidamente o total de chamados e quantos estão em cada situação.
+- Pré-condições: o usuário entrou no aplicativo e abriu Ver Chamados.
+- Fluxo principal:
+  1. O sistema chama countTicketsByStatus() no storage.js.
+  2. A função consulta os chamados salvos e calcula o total, os abertos, os em andamento e os resolvidos.
+  3. O app.js apresenta os valores nos cartões de resumo.
+  4. Quando um chamado é criado ou tem o status alterado, a tela é renderizada novamente e os números são recalculados.
+- Fluxo alternativo: se não houver chamados, todos os contadores apresentam zero.
+- Pós-condições: os indicadores mostram a quantidade correspondente aos dados armazenados.
+UC06 — Buscar chamados por texto
+- Melhoria: busca por texto (nível intermediário).
+- Ator principal: Professor ou Gestão Escolar.
+- Objetivo: encontrar chamados pelo nome do solicitante/local ou por palavras da descrição.
+- Pré-condições: o usuário entrou no aplicativo e abriu Ver Chamados.
+- Fluxo principal:
+  1. O usuário digita uma palavra no campo Buscar por solicitante ou descrição.
+  2. O app.js recebe o texto digitado e chama searchTickets() no storage.js.
+  3. A função procura o termo no solicitante e na descrição, sem diferenciar letras maiúsculas e minúsculas.
+  4. O app.js combina o resultado da busca com o filtro de status selecionado e apresenta os chamados encontrados.
+  5. O usuário pode apagar o texto da busca para voltar a visualizar todos os chamados do filtro atual.
+- Fluxos alternativos:
+  - Se o campo estiver vazio, a função retorna todos os chamados.
+  - Se nenhum chamado corresponder ao termo, a tela informa que nenhum chamado foi encontrado.
+- Pós-condições: a busca apenas filtra a visualização; não altera nem apaga os chamados.
+3. Regras e decisões técnicas
+- As funções de leitura, gravação, contagem e busca dos chamados ficam no storage.js.
+- O app.js controla os eventos e atualiza a interface, sem acessar diretamente o localStorage.
+- Os textos fornecidos pelo usuário são exibidos como texto, usando textContent e criação de elementos, sem inserir conteúdo digitado com innerHTML, para reduzir o risco de XSS.
+- O armazenamento atual é local ao navegador. Nesta etapa, os dados não são compartilhados automaticamente entre computadores.
+- O projeto não terá PWA; não serão implementados instalação do aplicativo nem funcionamento offline por service worker.
+4. Testes previstos para os casos de uso
+Caso	Teste	Resultado esperado
+UC01	Enviar o formulário de acesso com campos vazios	Exibir validação e não entrar
+UC02	Registrar chamado com dados válidos	Gerar identificador e exibir na listagem
+UC02	Enviar descrição vazia ou com menos de dez caracteres	Não salvar e apresentar mensagem
+UC03	Alternar entre os filtros de status	Exibir somente os chamados do status escolhido
+UC04	Tentar alterar status no perfil Professor	Bloquear a ação pela interface
+UC04	Alterar status no perfil Gestão Escolar	Salvar o novo status e atualizar a lista
+UC05	Abrir a listagem sem chamados	Exibir zero em todos os contadores
+UC05	Criar chamado e alterar seu status	Atualizar os contadores correspondentes
+UC06	Buscar palavra presente no solicitante	Exibir o chamado correspondente
+UC06	Buscar palavra presente na descrição	Exibir o chamado correspondente
+UC06	Buscar termo inexistente e depois limpar o campo	Exibir lista vazia e, ao limpar, voltar aos resultados do filtro
+Segurança	Digitar <b>teste</b> em um campo de texto e consultar o chamado	Exibir os caracteres literalmente, sem transformar a palavra em negrito
+
+
+Os testes devem ser executados no navegador e os resultados reais devem ser registrados no diário de bordo. Não marcar como aprovado antes de testar.
