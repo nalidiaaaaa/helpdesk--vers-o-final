@@ -65,3 +65,6 @@ Foi realizada a correção da vulnerabilidade de XSS na exibição de dados digi
 ## Objetivo do projeto
 
 O objetivo é aplicar os conhecimentos de desenvolvimento de aplicativos, organização de código, versionamento com Git e GitHub, testes, correção de problemas e documentação de software.
+
+## Teste Cruzado
+- O teste cruzado foi realizado pelo grupo do Rhamisses, validando o fluxo da aplicação sem pendências ou problemas encontrados.
